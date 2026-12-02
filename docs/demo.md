@@ -19,3 +19,7 @@ The screenshots are captured from the functioning production build using determi
 For failure demonstrations, use tests or an isolated browser context. Do not corrupt someone’s real saved tasks. Production-browser tests deliberately seed malformed data and emulate a quota failure, then verify preservation/retry behavior.
 
 Public repository, final release SHA, successful workflow, and deployed HTTPS demonstration are verified by the batch release owner and recorded in the release report. Until those checks finish, local screenshots do not establish a live deployment.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](release.md). Application status is **Implemented**; personal learning remains pending.

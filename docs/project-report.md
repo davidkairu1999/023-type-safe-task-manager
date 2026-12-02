@@ -1,43 +1,70 @@
-# Project 023 report — Type-Safe Task Manager
+# Project 023 — Type-Safe Task Manager
 
-Date: 2026-12-02. Product name: **Clearspace**. Curriculum level: 3, Frontend Engineering.
+**PASS — Implemented. Personal learning remains pending; this is not Completed.**
 
-## Release status
+Verification date: 2026-12-02.
 
-**PARTIAL — all local implementation/QA gates passed; publication and shared integration pending.**
+## Published application evidence
 
-- Authorized repository: https://github.com/davidkairu1999/023-type-safe-task-manager (publication verification pending).
-- Final published SHA: pending batch release.
-- Matching successful CI workflow: pending batch release.
-- Verified HTTPS demo: pending deployment and live check; no working demo URL claimed yet.
-- Portfolio/master-index synchronization: pending batch release integration.
+- Public repository: [023-type-safe-task-manager](https://github.com/davidkairu1999/023-type-safe-task-manager).
+- Verified application commit: [`57b33fdf7323f8fd9f7c814ea663044c18327f32`](https://github.com/davidkairu1999/023-type-safe-task-manager/commit/57b33fdf7323f8fd9f7c814ea663044c18327f32).
+- Matching successful validation/deployment: [GitHub Actions run 46923015469](https://github.com/davidkairu1999/023-type-safe-task-manager/actions/runs/46923015469).
+- Verified live HTTPS demonstration: [Type-Safe Task Manager](https://davidkairu1999.github.io/023-type-safe-task-manager/).
+- The full 7-test browser suite passed against this live site on 2026-12-02, including project-specific functionality and responsive accessibility.
 
-## Implemented features
+The application commit above identifies the tested implementation. Later documentation-only checkpoints do not change that implementation. The consolidated batch release ledger records each final published HEAD and its matching workflow, plus the separate portfolio and master-index release SHAs.
 
-Complete task CRUD, reopening, stable UUIDs, typed priorities, creation/completion timestamps, combined status/priority/text filters, accurate counts, deterministic ordering, versioned localStorage, runtime validation, explicit persistence errors, retry, and confirmed deletion. Clearspace includes responsive desktop/tablet/mobile layouts, empty states, semantic labels, visible focus, a skip link, keyboard completion, edit focus/escape restoration, and live feedback.
+## Implemented scope
 
-## Architecture and engineering decisions
+A browser-local task manager with UUID-based CRUD, priorities, completion timestamps, combined filters, deterministic ordering, and recoverable persistence failures. Personal learning remains pending.
 
-A strict TypeScript discriminated action union drives a pure immutable reducer. Storage validates unknown JSON before exposing typed state. Invalid or unsupported persisted data blocks writes, retaining its original raw content. Failed writes preserve current in-memory work and expose retry. Views derive from one task collection; sorting uses stable UUID tie-breaking. The UI uses native controls and inline editing rather than adding a framework or custom dialog dependency.
+Technologies: React 19, Strict TypeScript, Vite, CSS, Vitest, React Testing Library, Playwright, axe-core, ESLint, GitHub Actions, localStorage.
 
-## Verified evidence
+## Architecture
 
-- 29 unit/component tests, 2 files, passing.
-- V8 coverage: 93.83% statements, 92% branches, 93.75% functions, 93.43% lines.
-- Lint, strict typecheck, locked clean install, and production build passing.
-- Dependency audit: zero reported vulnerabilities.
-- Production JavaScript: 233.08 kB, 72.74 kB gzip; CSS: 10.74 kB, 3.26 kB gzip.
-- 7 production-browser tests passed, including 375/768/1440px responsive checks, zero axe violations, keyboard behavior, reload persistence, and failure recovery.
-- Actual screenshots captured at all three widths; desktop/mobile images visually reviewed.
+A discriminated TypeScript action union drives a pure immutable reducer. Selection derives from one task collection. A runtime validator guards versioned localStorage, while React manages forms, edit focus, announcements, and save status.
 
-Detailed evidence: [verification](verification.md). Documentation: [README](../README.md), [architecture](architecture.md), [learning guide](learning-guide.md), [demo](demo.md). Screenshot destinations: `docs/screenshots/tasks-375.png`, `tasks-768.png`, and `tasks-1440.png`.
+## Engineering challenges
 
-## Limitations and remaining learning
+- Preserving IDs and timestamp rules across edits, completion, reopening, deletion, and reloads.
+- Retaining malformed stored bytes and current in-memory work when reads or writes fail.
+- Coordinating keyboard editing, confirmation, focus restoration, and filtered empty states.
 
-Browser-local storage is unencrypted, evictable, and has no remote sync or backup. Concurrent tabs can overwrite valid state; use one active workspace. Malformed storage must be preserved/repaired manually before reload if current work is unsaved. Automated scans do not prove full accessibility compliance. Human assistive-technology testing remains pending.
+## Technical decisions
 
-Reserved independent challenge: **add due dates and overdue filtering with backward-compatible storage validation**. It is unimplemented. Documentation review, personal code walkthrough, and an independently implemented change are all pending; no Completed or personal-mastery claim is made.
+- Validate unknown persisted JSON and block overwriting invalid or unsupported data.
+- Keep failed-write changes in memory and provide explicit retry.
+- Use native controls, inline editing, and deterministic date/UUID tie-breaking without a state framework.
+
+## Verification evidence
+
+- 29 unit/component tests and 7 production-browser tests passed.
+- V8 coverage: 93.83% statements, 92% branches, 93.75% functions, and 93.43% lines; the domain/storage module reached 100% in each category.
+- Zero axe violations at 375/768/1440px; keyboard CRUD, reload persistence, malformed-storage preservation, and quota retry verified.
+- Clean install, lint, strict typecheck, build, and audit passed with zero reported dependency vulnerabilities.
+
+All required local commands ran: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`, `npm audit`. Coverage is measured unit/component coverage within each documented source scope; browser-only behavior is additional evidence. Automated accessibility checks do not establish full WCAG compliance.
+
+Actual functioning-application screenshots: [375px](screenshots/tasks-375.png) · [768px](screenshots/tasks-768.png) · [1440px](screenshots/tasks-1440.png).
+
+## Documentation
+
+[Setup](../README.md), [architecture](architecture.md), [verification and production asset sizes](verification.md), [demo](demo.md), [learning guide](learning-guide.md), [release checkpoint](release.md).
+
+## Limitations
+
+Browser-local, unencrypted, evictable storage with no remote sync or backup. Use one active editing tab. Malformed storage is preserved and may require manual repair.
+
+## Reserved independent challenge
+
+Add due dates and overdue-task filtering with backward-compatible storage validation. **Unimplemented and reserved for the learner.**
+
+- Pending personal review: typed reducers, immutable state, UUIDs, and timestamp invariants.
+- Pending personal walkthrough: versioned storage validation and explicit recovery paths.
+- Pending independent practice: due dates and overdue filtering with backward-compatible validation.
+
+Documentation review: **pending**. Personal code walkthrough: **pending**. Independently implemented change: **pending**. No personal mastery or real commercial impact is claimed.
 
 ## Evidence-based draft résumé bullet
 
-Built a React/TypeScript task manager with immutable state transitions, runtime-validated versioned persistence, and recoverable storage failures; verified the domain and interface with 29 automated unit/component tests and measured 93.83% statement coverage. Also verified 7 production-browser tests covering responsive accessibility, persistence, and storage failure recovery; publication evidence remains pending.
+Built type-safe task manager using React and strict TypeScript; a discriminated TypeScript action union drives a pure immutable reducer. Selection derives from one task collection. A runtime validator guards versioned localStorage, while React manages forms, edit focus, announcements, and save status. Verified with 29 unit/component tests, 7 production-browser tests, responsive accessibility scans and a successful GitHub Pages deployment. This draft describes engineering evidence, not completed personal study.

@@ -58,3 +58,7 @@ Playwright runs Chromium against the production preview. Install its browser if 
 Storage is browser-local, unencrypted, and subject to eviction. There is no remote sync, multi-tab conflict resolution, recovery backup, or due-date feature. Concurrent tabs can overwrite each other’s valid records; use one active task-manager tab. If stored data is malformed or from an unsupported version, this tab refuses to overwrite it; preserve the raw value before repairing or clearing only this project’s key. Export current unsaved work manually before reload.
 
 The independent learner challenge is **due dates and overdue filtering with backward-compatible storage validation**. It remains unimplemented. Implementation does not certify personal mastery or learning completion.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](docs/release.md). Application status is **Implemented**; personal learning remains pending.

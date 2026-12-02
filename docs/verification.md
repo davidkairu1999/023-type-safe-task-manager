@@ -29,3 +29,7 @@ Production-browser scenarios cover responsive layouts at 375/768/1440px, axe sca
 Automated accessibility scans and browser keyboard tests do not establish full WCAG compliance or assistive-technology compatibility. Human screen-reader testing is pending. CI and deployed-site checks are separate release gates owned by the batch publication workflow.
 
 A dependency-version mismatch between axe’s transitive Playwright core and the pinned test runner was resolved with a matching `playwright-core: 1.65.1` override and a regenerated lockfile. The initial browser run failed before application execution because the matching Chromium binary was absent; the matching browser was installed in a mission-local cache and the final run passed.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](release.md). Application status is **Implemented**; personal learning remains pending.
